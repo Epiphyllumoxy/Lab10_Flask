@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>User Profile</h2>
+
+{% if current_user.image_filename %}
+    <img src="{{ url_for('static', filename='uploads/' + current_user.image_filename) }}" 
+         alt="Profile Picture" width="120" style="border-radius: 50%;">
+{% endif %}
+<p><strong>Display Name:</strong> {{ current_user.display_name }}</p>
+<p><strong>Email:</strong> {{ current_user.email }}</p>
+<p><strong>Role:</strong> {{ current_user.role|capitalize }}</p>
+
+<form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    {{ form.display_name.label }} {{ form.display_name() }}<br><br>
+    {{ form.picture.label }} {{ form.picture() }}<br><br>
+    {{ form.submit() }}
+</form>
+{% endblock %}
